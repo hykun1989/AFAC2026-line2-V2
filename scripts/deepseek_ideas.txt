@@ -1,0 +1,109 @@
+```python
+# Approach 1: LLM-based semantic item embeddings from raw features
+import pandas as pd
+import numpy as np
+from sentence_transformers import SentenceTransformer
+
+# Load item features
+item_features = pd.read_csv('item_features.csv')  # columns: item_id, i_cat_01, i_cat_02, i_cat_03, i_bucket_01
+
+# Create textual description for each item
+def create_item_description(row):
+    return f"Category1: {row['i_cat_01']}, Category2: {row['i_cat_02']}, Category3: {row['i_cat_03']}, Bucket: {row['i_bucket_01']}"
+
+item_features['description'] = item_features.apply(create_item_description, axis=1)
+
+# Generate embeddings using a lightweight LLM (e.g., all-MiniLM-L6-v2)
+model = SentenceTransformer('all-MiniLM-L6-v2')
+item_embeddings = model.encode(item_features['description'].tolist(), show_progress_bar=True)
+
+# Store embeddings
+item_embedding_df = pd.DataFrame(item_embeddings, index=item_features['item_id'])
+item_embedding_df.to_pickle('item_embeddings.pkl')
+```
+
+```python
+# Approach 2: Item-item similarity graph from sequence co-occurrence
+from collections import defaultdict
+import networkx as nx
+import pandas as pd
+
+# Load user-item interaction sequences (assuming each user has 1 interaction, but we can use all users)
+train_data = pd.read_csv('train.csv')  # columns: user_id, item_id
+
+# Build co-occurrence matrix (items that appear together in same user's history)
+# Since each user has exactly 1 interaction, we need to use session-based co-occurrence
+# Alternative: use item features to define similarity, or use all users as "sequences"
+co_occurrence = defaultdict(lambda: defaultdict(int))
+
+# For cold start, we can use all users (including test) to build graph
+all_users = pd.concat([train_data, test_data])  # if test data available
+for user_id, group in all_users.groupby('user_id'):
+    items = group['item_id'].tolist()
+    for i in range(len(items)):
+        for j in range(i+1, len(items)):
+            item_a, item_b = items[i], items[j]
+            co_occurrence[item_a][item_b] += 1
+            co_occurrence[item_b][item_a] += 1
+
+# Build graph with edge weights as co-occurrence counts
+G = nx.Graph()
+for item_a in co_occurrence:
+    for item_b, weight in co_occurrence[item_a].items():
+        if item_a < item_b:  # avoid duplicates
+            G.add_edge(item_a, item_b, weight=weight)
+
+# Save graph
+nx.write_gpickle(G, 'item_similarity_graph.gpickle')
+
+# Get top-k similar items for each item
+def get_similar_items(item_id, k=10):
+    if item_id in G:
+        neighbors = sorted(G[item_id].items(), key=lambda x: x[1]['weight'], reverse=True)
+        return [n[0] for n in neighbors[:k]]
+    return []
+```
+
+```python
+# Approach 3: User group preference profiles for cold start
+import pandas as pd
+import numpy as np
+from sklearn.cluster import KMeans
+
+# Load item embeddings from Approach 1
+item_embeddings = pd.read_pickle('item_embeddings.pkl')
+
+# Load user data (train users with interactions)
+train_data = pd.read_csv('train.csv')  # columns: user_id, item_id
+
+# Create user profiles by averaging item embeddings of interacted items
+user_profiles = train_data.groupby('user_id')['item_id'].apply(
+    lambda items: np.mean([item_embeddings.loc[item] for item in items if item in item_embeddings.index], axis=0)
+).reset_index()
+user_profiles.columns = ['user_id', 'profile_vector']
+
+# Cluster users into groups (e.g., 20 groups)
+kmeans = KMeans(n_clusters=20, random_state=42)
+user_profiles['cluster'] = kmeans.fit_predict(np.stack(user_profiles['profile_vector'].values))
+
+# Compute group preference profiles (average item popularity per cluster)
+train_with_cluster = train_data.merge(user_profiles[['user_id', 'cluster']], on='user_id')
+group_preferences = train_with_cluster.groupby('cluster')['item_id'].apply(
+    lambda items: items.value_counts(normalize=True).to_dict()
+).to_dict()
+
+# For cold start users (no history), assign to nearest cluster based on demographic features
+# If no demographic features, assign to most common cluster
+def cold_start_recommend(user_id, n=10):
+    # Placeholder: assign to cluster 0 (most common) or use demographic clustering
+    cluster = 0  # or use demographic features to predict cluster
+    if cluster in group_preferences:
+        top_items = sorted(group_preferences[cluster].items(), key=lambda x: x[1], reverse=True)[:n]
+        return [item for item, _ in top_items]
+    return []
+
+# Example usage
+cold_start_users = test_data[test_data['user_id'].isin(train_data['user_id']) == False]['user_id'].unique()
+for user in cold_start_users[:5]:
+    print(f"User {user}: {cold_start_recommend(user)}")
+```

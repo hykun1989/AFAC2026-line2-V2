@@ -1,0 +1,51 @@
+﻿submission,name,bucket_type,bucket,a2_score,a2_delta_vs_anchor,rows,top1_changed_rows,top3_changed_rows,top10_changed_rows,top1_changed_rate,top3_changed_rate,top10_changed_rate,avg_moved_positions,a2_route,a2_md5
+submit01,submit_01_best_start,all,all,0.4947,-0.005599999999999994,10000,554,3166,8518,0.0554,0.3166,0.8518,3.8561,v15 production/current,beb2b23a389f928bf4412ab4e5ac39ac
+submit01,submit_01_best_start,history_bucket,empty,0.4947,-0.005599999999999994,3515,0,91,2394,0.0,0.025889046941678522,0.6810810810810811,2.271977240398293,v15 production/current,
+submit01,submit_01_best_start,history_bucket,len1,0.4947,-0.005599999999999994,1183,92,540,1128,0.07776838546069316,0.45646661031276414,0.9535080304311073,4.606086221470837,v15 production/current,
+submit01,submit_01_best_start,history_bucket,len2_3,0.4947,-0.005599999999999994,4485,388,2129,4217,0.08651059085841695,0.47469342251950947,0.9402452619843924,4.70345596432553,v15 production/current,
+submit01,submit_01_best_start,history_bucket,len4p,0.4947,-0.005599999999999994,817,74,406,779,0.09057527539779682,0.4969400244798042,0.9534883720930233,4.93390452876377,v15 production/current,
+submit02,submit_02_a1_noleak_gat_a2_v15,all,all,,,10000,554,3166,8518,0.0554,0.3166,0.8518,3.8561,v15 production/current,beb2b23a389f928bf4412ab4e5ac39ac
+submit02,submit_02_a1_noleak_gat_a2_v15,history_bucket,empty,,,3515,0,91,2394,0.0,0.025889046941678522,0.6810810810810811,2.271977240398293,v15 production/current,
+submit02,submit_02_a1_noleak_gat_a2_v15,history_bucket,len1,,,1183,92,540,1128,0.07776838546069316,0.45646661031276414,0.9535080304311073,4.606086221470837,v15 production/current,
+submit02,submit_02_a1_noleak_gat_a2_v15,history_bucket,len2_3,,,4485,388,2129,4217,0.08651059085841695,0.47469342251950947,0.9402452619843924,4.70345596432553,v15 production/current,
+submit02,submit_02_a1_noleak_gat_a2_v15,history_bucket,len4p,,,817,74,406,779,0.09057527539779682,0.4969400244798042,0.9534883720930233,4.93390452876377,v15 production/current,
+submit03,submit_03_a1_reweighted_a2_v20_fusion,all,all,0.5003,0.0,10000,0,0,0,0.0,0.0,0.0,0.0,v20 fusion,f0a02d7fce490679543ee5fe3a18c86f
+submit03,submit_03_a1_reweighted_a2_v20_fusion,history_bucket,empty,0.5003,0.0,3515,0,0,0,0.0,0.0,0.0,0.0,v20 fusion,
+submit03,submit_03_a1_reweighted_a2_v20_fusion,history_bucket,len1,0.5003,0.0,1183,0,0,0,0.0,0.0,0.0,0.0,v20 fusion,
+submit03,submit_03_a1_reweighted_a2_v20_fusion,history_bucket,len2_3,0.5003,0.0,4485,0,0,0,0.0,0.0,0.0,0.0,v20 fusion,
+submit03,submit_03_a1_reweighted_a2_v20_fusion,history_bucket,len4p,0.5003,0.0,817,0,0,0,0.0,0.0,0.0,0.0,v20 fusion,
+submit04,submit_04_a1_gat_cv180_a2_v20_fusion,all,all,0.5003,0.0,10000,0,0,0,0.0,0.0,0.0,0.0,v20 fusion,f0a02d7fce490679543ee5fe3a18c86f
+submit04,submit_04_a1_gat_cv180_a2_v20_fusion,history_bucket,empty,0.5003,0.0,3515,0,0,0,0.0,0.0,0.0,0.0,v20 fusion,
+submit04,submit_04_a1_gat_cv180_a2_v20_fusion,history_bucket,len1,0.5003,0.0,1183,0,0,0,0.0,0.0,0.0,0.0,v20 fusion,
+submit04,submit_04_a1_gat_cv180_a2_v20_fusion,history_bucket,len2_3,0.5003,0.0,4485,0,0,0,0.0,0.0,0.0,0.0,v20 fusion,
+submit04,submit_04_a1_gat_cv180_a2_v20_fusion,history_bucket,len4p,0.5003,0.0,817,0,0,0,0.0,0.0,0.0,0.0,v20 fusion,
+submit05,submit_05_a1_lpheavy_coregate_a2_v21_bucket,all,all,0.5003,0.0,10000,1035,3403,7250,0.1035,0.3403,0.725,3.7881,v21 bucket fusion,a1fe68595438ca07786b51f5c1055de3
+submit05,submit_05_a1_lpheavy_coregate_a2_v21_bucket,history_bucket,empty,0.5003,0.0,3515,0,0,842,0.0,0.0,0.23954480796586058,0.2748221906116643,v21 bucket fusion,
+submit05,submit_05_a1_lpheavy_coregate_a2_v21_bucket,history_bucket,len1,0.5003,0.0,1183,131,564,1168,0.11073541842772612,0.47675401521555366,0.9873203719357565,5.472527472527473,v21 bucket fusion,
+submit05,submit_05_a1_lpheavy_coregate_a2_v21_bucket,history_bucket,len2_3,0.5003,0.0,4485,786,2432,4430,0.17525083612040135,0.5422519509476031,0.987736900780379,5.748717948717949,v21 bucket fusion,
+submit05,submit_05_a1_lpheavy_coregate_a2_v21_bucket,history_bucket,len4p,0.5003,0.0,817,118,407,810,0.14443084455324356,0.4981640146878825,0.9914320685434517,5.7013463892288865,v21 bucket fusion,
+submit06,submit_06_a1_submit01_a2_v22b_lowchurn,all,all,0.5002,-9.999999999998899e-05,10000,0,350,3067,0.0,0.035,0.3067,0.9416,v22b low-churn co-vis,71352ec849993790167a8b47c775be10
+submit06,submit_06_a1_submit01_a2_v22b_lowchurn,history_bucket,empty,0.5002,-9.999999999998899e-05,3515,0,0,0,0.0,0.0,0.0,0.0,v22b low-churn co-vis,
+submit06,submit_06_a1_submit01_a2_v22b_lowchurn,history_bucket,len1,0.5002,-9.999999999998899e-05,1183,0,108,709,0.0,0.09129332206255283,0.599323753169907,2.0676246830092984,v22b low-churn co-vis,
+submit06,submit_06_a1_submit01_a2_v22b_lowchurn,history_bucket,len2_3,0.5002,-9.999999999998899e-05,4485,0,242,2358,0.0,0.05395763656633222,0.525752508361204,1.5540691192865106,v22b low-churn co-vis,
+submit06,submit_06_a1_submit01_a2_v22b_lowchurn,history_bucket,len4p,0.5002,-9.999999999998899e-05,817,0,0,0,0.0,0.0,0.0,0.0,v22b low-churn co-vis,
+submit07,submit_07_a1_submit01_a2_v22b_high,all,all,0.4994,-0.0008999999999999564,10000,0,2686,5218,0.0,0.2686,0.5218,2.7357,v22b high-churn co-vis,43be573c1f5eb0de6b30fe7867b2a749
+submit07,submit_07_a1_submit01_a2_v22b_high,history_bucket,empty,0.4994,-0.0008999999999999564,3515,0,0,0,0.0,0.0,0.0,0.0,v22b high-churn co-vis,
+submit07,submit_07_a1_submit01_a2_v22b_high,history_bucket,len1,0.4994,-0.0008999999999999564,1183,0,402,934,0.0,0.33981403212172445,0.7895181741335587,3.819949281487743,v22b high-churn co-vis,
+submit07,submit_07_a1_submit01_a2_v22b_high,history_bucket,len2_3,0.4994,-0.0008999999999999564,4485,0,2284,4284,0.0,0.5092530657748049,0.9551839464882943,5.092084726867336,v22b high-churn co-vis,
+submit07,submit_07_a1_submit01_a2_v22b_high,history_bucket,len4p,0.4994,-0.0008999999999999564,817,0,0,0,0.0,0.0,0.0,0.0,v22b high-churn co-vis,
+submit08,submit_08_a1_submit01_a2_v25_lowchurn,all,all,,,10000,0,0,206,0.0,0.0,0.0206,0.0412,v25 low-churn len2_3,7a71aa111883b6c452fe489246ffcbea
+submit08,submit_08_a1_submit01_a2_v25_lowchurn,history_bucket,empty,,,3515,0,0,0,0.0,0.0,0.0,0.0,v25 low-churn len2_3,
+submit08,submit_08_a1_submit01_a2_v25_lowchurn,history_bucket,len1,,,1183,0,0,0,0.0,0.0,0.0,0.0,v25 low-churn len2_3,
+submit08,submit_08_a1_submit01_a2_v25_lowchurn,history_bucket,len2_3,,,4485,0,0,206,0.0,0.0,0.04593088071348941,0.09186176142697881,v25 low-churn len2_3,
+submit08,submit_08_a1_submit01_a2_v25_lowchurn,history_bucket,len4p,,,817,0,0,0,0.0,0.0,0.0,0.0,v25 low-churn len2_3,
+submit09,submit_09_a1_submit01_a2_v26_conservative,all,all,0.5003,0.0,10000,0,0,300,0.0,0.0,0.03,0.0656,v26 conservative v25-derived,d9526c5c673939dd5ec7382ee73101bf
+submit09,submit_09_a1_submit01_a2_v26_conservative,history_bucket,empty,0.5003,0.0,3515,0,0,0,0.0,0.0,0.0,0.0,v26 conservative v25-derived,
+submit09,submit_09_a1_submit01_a2_v26_conservative,history_bucket,len1,0.5003,0.0,1183,0,0,38,0.0,0.0,0.032121724429416736,0.073541842772612,v26 conservative v25-derived,
+submit09,submit_09_a1_submit01_a2_v26_conservative,history_bucket,len2_3,0.5003,0.0,4485,0,0,262,0.0,0.0,0.05841694537346711,0.12686733556298774,v26 conservative v25-derived,
+submit09,submit_09_a1_submit01_a2_v26_conservative,history_bucket,len4p,0.5003,0.0,817,0,0,0,0.0,0.0,0.0,0.0,v26 conservative v25-derived,
+submit10,submit_10_a1_submit01_a2_v27_covis_aggressive,all,all,0.5003,0.0,10000,0,0,1121,0.0,0.0,0.1121,0.2685,v27 aggressive co-vis,81168b36aa19a3d280fe3dcc5a096e75
+submit10,submit_10_a1_submit01_a2_v27_covis_aggressive,history_bucket,empty,0.5003,0.0,3515,0,0,0,0.0,0.0,0.0,0.0,v27 aggressive co-vis,
+submit10,submit_10_a1_submit01_a2_v27_covis_aggressive,history_bucket,len1,0.5003,0.0,1183,0,0,25,0.0,0.0,0.021132713440405747,0.05325443786982249,v27 aggressive co-vis,
+submit10,submit_10_a1_submit01_a2_v27_covis_aggressive,history_bucket,len2_3,0.5003,0.0,4485,0,0,1096,0.0,0.0,0.2443701226309922,0.5846153846153846,v27 aggressive co-vis,
+submit10,submit_10_a1_submit01_a2_v27_covis_aggressive,history_bucket,len4p,0.5003,0.0,817,0,0,0,0.0,0.0,0.0,0.0,v27 aggressive co-vis,

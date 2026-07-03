@@ -1,0 +1,65 @@
+{
+  "seed": 2026,
+  "runtime": {
+    "max_runtime_seconds": 7200,
+    "single_process": true,
+    "parallel_experiments": false,
+    "task_budget_rounds": 6,
+    "use_a_board_online_anchors": true,
+    "disable_online_anchors_cli": "--disable-online-anchors"
+  },
+  "llm": {
+    "provider": "qwen_compatible",
+    "base_url_env": "QWEN_BASE_URL",
+    "api_key_env": [
+      "QWEN_API_KEY",
+      "DASHSCOPE_API_KEY"
+    ],
+    "model_env": "QWEN_MODEL",
+    "default_model": "qwen-plus",
+    "fallback": "deterministic_strategy_if_qwen_unavailable"
+  },
+  "classification": {
+    "candidate_predictors": [
+      "a_board_submit01_online_anchor_when_prefix_A",
+      "logistic_regression_with_one_hop_label_distribution",
+      "graph_label_propagation",
+      "xgb_lgbm_label_propagation_ensemble",
+      "knn_label_features_for_isolated_nodes",
+      "correct_and_smooth_postprocess",
+      "sign_style_propagated_features"
+    ],
+    "validation_ratio": 0.18,
+    "metric": "accuracy",
+    "validation_gates": [
+      "stress low-degree test-like nodes",
+      "stress nodes without train-neighbor coverage",
+      "reject random-cv-only gains"
+    ],
+    "early_stop": {
+      "patience_rounds": 30,
+      "min_delta": 0.00001
+    }
+  },
+  "recommendation": {
+    "candidate_predictors": [
+      "a_board_v20_fusion_online_anchor_when_prefix_A",
+      "cold_start_lr_xgb_ranker",
+      "history_sequence_rule_ranker",
+      "sequence_xgb_sparse_augmented_fusion",
+      "session_knn_covisitation_low_churn"
+    ],
+    "validation_ratio": 0.12,
+    "metric": "ndcg@10",
+    "validation_gates": [
+      "prefer sparse-history validation",
+      "bucket empty len1 len2_3 len4p separately",
+      "protect top ranks for co-vis candidates",
+      "reject high-churn rerankers without anchor agreement"
+    ],
+    "early_stop": {
+      "patience_rounds": 2,
+      "min_delta": 0.0001
+    }
+  }
+}

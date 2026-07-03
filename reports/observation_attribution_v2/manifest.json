@@ -1,0 +1,18 @@
+{
+  "out_dir": "D:\\我的比赛和项目\\AFAC2026\\line2 - V2\\reports\\observation_attribution_v2",
+  "old_root": "D:\\我的比赛和项目\\AFAC2026\\line2",
+  "legacy_submissions": 20,
+  "legacy_a2_attribution_rows": 190,
+  "asset_inventory_rows": 496,
+  "files": [
+    "current_online_anchor_matrix.csv",
+    "current_a1_graph_bucket_attribution.csv",
+    "current_a2_history_bucket_attribution.csv",
+    "legacy_submission_inventory.csv",
+    "legacy_a2_cross_anchor_attribution.csv",
+    "legacy_registry_parsed.csv",
+    "asset_inventory.csv",
+    "observation_attribution_v2.xlsx",
+    "OBSERVATION_ATTRIBUTION_V2_REPORT.md"
+  ]
+}

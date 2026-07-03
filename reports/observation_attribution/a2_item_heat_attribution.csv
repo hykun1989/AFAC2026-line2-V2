@@ -1,0 +1,8 @@
+﻿submission,a2_score,a2_delta_vs_anchor,heat_bucket,added_items,removed_items,a2_route
+submit01,0.4947,-0.005599999999999994,high,1699,1699,v15 production/current
+submit02,,,high,1699,1699,v15 production/current
+submit05,0.5003,0.0,high,10139,10140,v21 bucket fusion
+submit05,0.5003,0.0,mid,1,0,v21 bucket fusion
+submit06,0.5002,-9.999999999998899e-05,high,3,3,v22b low-churn co-vis
+submit07,0.4994,-0.0008999999999999564,high,476,479,v22b high-churn co-vis
+submit07,0.4994,-0.0008999999999999564,mid,3,0,v22b high-churn co-vis

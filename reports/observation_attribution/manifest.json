@@ -1,0 +1,15 @@
+{
+  "out_dir": "D:\\我的比赛和项目\\AFAC2026\\line2 - V2\\reports\\observation_attribution",
+  "submissions": 10,
+  "files": [
+    "online_anchor_matrix.csv",
+    "a1_graph_bucket_attribution.csv",
+    "a1_class_bucket_attribution.csv",
+    "a2_history_bucket_attribution.csv",
+    "a2_item_heat_attribution.csv",
+    "observation_attribution.xlsx",
+    "OBSERVATION_ATTRIBUTION_REPORT.md"
+  ],
+  "a1_anchor": "submit_01_best_start",
+  "a2_anchor": "submit_04_a1_gat_cv180_a2_v20_fusion"
+}

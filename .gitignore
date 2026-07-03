@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+logs_agent/
+submission_agent/
+submission_agent_B/
+versions/
+*.tmp
+*.temp
+
+# AFAC local data, generated outputs, and credentials
+data/
+logs/
+logs_agent_anchor/
+models/
+submission/
+submission_agent_anchor/
+online_submissions/
+online_md/
+.claude/
+
+# Generated archives / binary model artifacts
+*.zip
+*.h5
+*.pkl
+*.npz

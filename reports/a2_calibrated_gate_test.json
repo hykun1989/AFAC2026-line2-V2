@@ -1,0 +1,60 @@
+{
+  "anchor_online_a2": 0.4943,
+  "candidate": "submission/A2.csv",
+  "test_weighted_anchor": 0.0,
+  "test_weighted_candidate": 0.0,
+  "local_delta": 0.0,
+  "by_bucket": {
+    "anchor": {
+      "empty": 0.0,
+      "len1": 0.0,
+      "len2_3": 0.0,
+      "len4p": 0.0
+    },
+    "candidate": {
+      "empty": 0.0,
+      "len1": 0.0,
+      "len2_3": 0.0,
+      "len4p": 0.0
+    },
+    "n": {
+      "empty": 606,
+      "len1": 185,
+      "len2_3": 660,
+      "len4p": 149
+    }
+  },
+  "changed": {
+    "total_changed": 0,
+    "by_bucket": {
+      "empty": {
+        "rows": 606,
+        "changed": 0,
+        "changed_rate": 0.0
+      },
+      "len1": {
+        "rows": 185,
+        "changed": 0,
+        "changed_rate": 0.0
+      },
+      "len2_3": {
+        "rows": 660,
+        "changed": 0,
+        "changed_rate": 0.0
+      },
+      "len4p": {
+        "rows": 149,
+        "changed": 0,
+        "changed_rate": 0.0
+      }
+    }
+  },
+  "risk_flags": [],
+  "risk_penalty": 0.0,
+  "estimated_delta_after_risk": 0.0,
+  "online_like_score": 0.4943,
+  "submission_ready": false,
+  "decision": "reject_no_edge",
+  "reason": "risk-adjusted delta is non-positive (0.000000)",
+  "runtime_seconds": 0.933
+}
